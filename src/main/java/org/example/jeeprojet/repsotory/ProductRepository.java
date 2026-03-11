@@ -1,13 +1,10 @@
 package org.example.jeeprojet.repsotory;
+
 import org.example.jeeprojet.entities.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-import java.nio.file.FileStore;
+@Repository
+public interface ProductRepository extends JpaRepository<Product, Long> {
 
-public interface ProductRepository extends jpaRepository<Product, Long> {
-    FileStore save(Product.ProductBuilder builder);
-
-    Iterable<Object> findAll();
-
-    void save(Product computer);
 }
