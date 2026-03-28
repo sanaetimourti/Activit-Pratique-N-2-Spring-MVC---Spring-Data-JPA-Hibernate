@@ -5,14 +5,10 @@ import org.example.jeeprojet.repsotory.ProductRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
-import org.springframework.boot.security.autoconfigure.SecurityAutoConfiguration;
-import org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration;
-import org.springframework.context.annotation.
-        Bean;
-@SpringBootApplication(exclude = {
-        SecurityAutoConfiguration.class,
-        UserDetailsServiceAutoConfiguration.class
+import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration;
+import org.springframework.context.annotation.Bean;
+
+@SpringBootApplication(exclude = {SecurityAutoConfiguration.class
 })
 public class JeeprojetApplication {
 
@@ -22,7 +18,6 @@ public class JeeprojetApplication {
 
     @Bean
     public CommandLineRunner start(ProductRepository productRepository) {
-        // On retourne directement la fonction lambda
         return args -> {
 
             productRepository.save(
@@ -49,7 +44,6 @@ public class JeeprojetApplication {
                             .build()
             );
 
-            // Affichage des produits en console
             productRepository.findAll().forEach(p -> {
                 System.out.println(p.toString());
             });
